@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_lectures/constants.dart';
 
 class Home extends StatelessWidget {
   Home({super.key});
@@ -15,17 +16,145 @@ class Home extends StatelessWidget {
           ),
         ],
       ),
-      body: GridView.builder(
+      body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
-        itemCount: 5,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          childAspectRatio: 0.65,
+        child: ListView(
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          children: [CategorySection(), ListSection(), GridViewSection()],
         ),
+      ),
+    );
+  }
+}
+
+class ListSection extends StatelessWidget {
+  const ListSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      physics: NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      children: [
+        ListTile(
+          onTap: () {},
+          // trailing: IconButton(
+          //   onPressed: () {},
+          //   icon: Icon(Icons.delete, color: Colors.red),
+          // ),
+          leading: Icon(Icons.wifi, color: Colors.teal),
+          title: Text('Connections'),
+          subtitle: Text('WIFI - Bluetooth - SIM manager'),
+        ),
+        ListTile(
+          onTap: () {},
+          leading: Icon(Icons.voicemail, color: Colors.teal),
+          title: Text('Sounds and Viprations'),
+          subtitle: Text('Sound mode - Ringtone'),
+        ),
+        ListTile(
+          onTap: () {},
+          leading: Icon(Icons.wallpaper, color: Colors.teal),
+          title: Text('Wallpaper and Style'),
+          subtitle: Text('Themes - Wallpapers - Color Palette'),
+        ),
+        ListTile(
+          onTap: () {},
+          leading: Icon(Icons.home, color: Colors.teal),
+          title: Text('Home Screen'),
+          subtitle: Text('Layout - App Icon badges'),
+        ),
+      ],
+    );
+  }
+}
+
+class CategorySection extends StatelessWidget {
+  CategorySection({super.key});
+  List<String> images = [
+    '$imagePath/best_seller.png',
+    '$imagePath/discount.png',
+    '$imagePath/fitness.png',
+    '$imagePath/food.png',
+    '$imagePath/service.png',
+    '$imagePath/sports.png',
+    '$imagePath/best_seller.png',
+    '$imagePath/discount.png',
+    '$imagePath/fitness.png',
+    '$imagePath/food.png',
+    '$imagePath/service.png',
+    '$imagePath/sports.png',
+  ];
+
+  List<String> categories = [
+    'best Seller',
+    'Discount',
+    'Fitness',
+    'Food',
+    'Service',
+    'Sports',
+    'best Seller',
+    'Discount',
+    'Fitness',
+    'Food',
+    'Service',
+    'Sports',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 100,
+
+      margin: EdgeInsets.all(16),
+      child: ListView.builder(
+        shrinkWrap: true,
+
+        itemCount: images.length,
+        scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
-          return ProductItem();
+          return InkWell(
+            onTap: () {},
+            child: Container(
+              margin: EdgeInsets.all(4),
+              child: Column(
+                children: [
+                  Container(
+                    width: 60,
+                    height: 60,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(image: AssetImage(images[index])),
+                      borderRadius: BorderRadius.circular(40),
+                    ),
+                  ),
+                  Text(categories[index]),
+                ],
+              ),
+            ),
+          );
         },
       ),
+    );
+  }
+}
+
+class GridViewSection extends StatelessWidget {
+  const GridViewSection({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      physics: NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      itemCount: 5,
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 2,
+        childAspectRatio: 0.65,
+      ),
+      itemBuilder: (context, index) {
+        return ProductItem();
+      },
     );
   }
 }
