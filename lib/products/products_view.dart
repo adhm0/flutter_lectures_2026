@@ -9,8 +9,7 @@ class ProductsView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      lazy: false,
-      create: (context) => ProductsController()..getPosts(),
+      create: (context) => ProductsController(),
       child: Consumer<ProductsController>(
         builder: (context, value, child) {
           return Scaffold(
@@ -21,30 +20,35 @@ class ProductsView extends StatelessWidget {
                 ? Center(child: Icon(Icons.hourglass_empty, size: 60))
                 : value.state == ProductStates.ERROR
                 ? Center(child: Icon(Icons.error, size: 60, color: Colors.red))
-                : ListView.builder(
-                    itemCount: value.products.length,
-                    itemBuilder: (context, index) {
-                      return ListTile(
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  ProductDetails(value.products[index]),
-                            ),
-                          );
-                        },
-                        leading: Container(
-                          height: 60,
-                          width: 60,
-                          child: Image.network(value.products[index].image!),
-                        ),
-                        title: Wrap(
-                          children: [Text(value.products[index].title!)],
-                        ),
-                        subtitle: Text('${value.products[index].price!} \$'),
-                      );
+                : RefreshIndicator(
+                    onRefresh: () async {
+                      value.getPosts();
                     },
+                    child: ListView.builder(
+                      itemCount: value.products.length,
+                      itemBuilder: (context, index) {
+                        return ListTile(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    ProductDetails(value.products[index]),
+                              ),
+                            );
+                          },
+                          leading: Container(
+                            height: 60,
+                            width: 60,
+                            child: Image.network(value.products[index].image!),
+                          ),
+                          title: Wrap(
+                            children: [Text(value.products[index].title!)],
+                          ),
+                          subtitle: Text('${value.products[index].price!} \$'),
+                        );
+                      },
+                    ),
                   ),
           );
         },

@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_lectures/products/product_model.dart';
 
 class ProductsController extends ChangeNotifier {
+  ProductsController() {
+    getPosts();
+  }
   Dio dio = Dio();
   ProductStates state = ProductStates.INITIAL;
   List<ProductModel> products = [];
